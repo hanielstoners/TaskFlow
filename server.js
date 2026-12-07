@@ -30,6 +30,7 @@ const load = async () => {
   return fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : empty()
 }
 const save = async (d) => {
+  if (process.env.VERCEL && !RURL) throw Object.assign(new Error('Online storage is not set up yet. Add Upstash Redis to the Vercel project, then redeploy.'), { friendly: true })
   if (RURL) return redis(['SET', 'taskflow', JSON.stringify(d)])
   fs.writeFileSync(FILE, JSON.stringify(d, null, 2))
 }
@@ -55,7 +56,7 @@ const route = (fn) => async (req, res) => {
     fn(d, t, req.body)
     await save(d)
     res.json(d)
-  } catch (e) { console.error(e); res.status(500).json({ error: 'Could not save. Please try again.' }) }
+  } catch (e) { console.error(e); res.status(500).json({ error: e.friendly ? e.message : 'Could not save. Please try again.' }) }
 }
 
 app.get('/api/state', async (_q, res) => { try { res.json(await load()) } catch (e) { console.error(e); res.status(500).json({ error: 'Could not load' }) } })

@@ -19,7 +19,9 @@ const blank = { title: '', category: 'General', priority: 'medium', deadline: ''
 
 async function api(path, method = 'GET', body?) {
   const r = await fetch('/api' + path, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) })
-  return r.json()
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.error || 'Something went wrong. Nothing was changed. Please try again.')
+  return j
 }
 
 function warn(t, now) {
@@ -39,8 +41,10 @@ export default function App() {
   const [now, setNow] = useState(new Date())
   const [showLog, setShowLog] = useState(false)
 
-  useEffect(() => { api('/state').then(setData); const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i) }, [])
-  const run = async (path, method, body, ok) => { setData(await api(path, method, body)); if (ok) setMsg(ok) }
+  useEffect(() => { api('/state').then(setData).catch((e) => setMsg(e.message)); const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i) }, [])
+  const run = async (path, method, body, ok?) => {
+    try { setData(await api(path, method, body)); if (ok) setMsg(ok); return true } catch (e) { setMsg(e.message); return false }
+  }
 
   const upcoming = data.tasks.filter((t) => t.status === 'active' && t.deadline && (new Date(t.deadline).getTime() - now.getTime()) / 36e5 < 168)
   const late = upcoming.filter((t) => new Date(t.deadline) < now).length
@@ -54,8 +58,8 @@ export default function App() {
     const old = form.id ? data.tasks.find((t) => t.id === form.id) : null
     const items = itemsText.split('\n').map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: old?.items?.find((i) => i.text === text)?.done || false }))
     const body = { ...rest, items }
-    await run(form.id ? `/tasks/${form.id}` : '/tasks', form.id ? 'PUT' : 'POST', body, form.id ? 'Changes saved' : 'Task added')
-    setForm(null)
+    const saved = await run(form.id ? `/tasks/${form.id}` : '/tasks', form.id ? 'PUT' : 'POST', body, form.id ? 'Changes saved' : 'Task added')
+    if (saved) setForm(null)
   }
   const toggleItem = (t, idx) => run(`/tasks/${t.id}`, 'PUT', { items: t.items.map((i, n) => (n === idx ? { ...i, done: !i.done } : i)) })
   const ask = (q, fn) => window.confirm(q) && fn()
@@ -174,7 +178,7 @@ export default function App() {
           <Tooltip title={valid ? 'Save this task' : 'Enter a task name first (and the amount for payments)'} arrow><span><Button variant="contained" disabled={!valid} onClick={save}>Save task</Button></span></Tooltip>
         </DialogActions>
       </Dialog>
-      <Snackbar open={!!msg} autoHideDuration={3000} onClose={() => setMsg('')} message={msg} />
+      <Snackbar open={!!msg} autoHideDuration={6000} onClose={() => setMsg('')} message={msg} />
     </ThemeProvider>
   )
 }
