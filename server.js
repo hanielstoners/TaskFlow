@@ -25,9 +25,10 @@ const redis = async (cmd) => {
   if (j.error) throw new Error(j.error)
   return j.result
 }
+const fromFile = () => (fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : empty())
 const load = async () => {
-  if (RURL) { const v = await redis(['GET', 'taskflow']); return v ? JSON.parse(v) : empty() }
-  return fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : empty()
+  if (RURL) { const v = await redis(['GET', 'taskflow']); return v ? JSON.parse(v) : fromFile() } // first run online: start from database.json in git
+  return fromFile()
 }
 const save = async (d) => {
   if (process.env.VERCEL && !RURL) throw Object.assign(new Error('Online storage is not set up yet. Add Upstash Redis to the Vercel project, then redeploy.'), { friendly: true })
