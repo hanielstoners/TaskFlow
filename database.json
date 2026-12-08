@@ -1,0 +1,380 @@
+{
+  "tasks": [
+    {
+      "title": "5esssddddd",
+      "category": "General",
+      "priority": "high",
+      "deadline": "2026-12-07T18:21",
+      "recurrence": "none",
+      "amount": "",
+      "installments": 1,
+      "items": [],
+      "id": "29523311-794a-470e-aeab-daeb2eda40b0",
+      "status": "completed",
+      "createdAt": "2026-12-07T07:38:40.199Z",
+      "earned": 0.5,
+      "versions": [
+        {
+          "at": "2026-12-07T07:38:53.252Z",
+          "data": {
+            "title": "5esss",
+            "category": "General",
+            "priority": "high",
+            "deadline": "2026-12-07T18:21",
+            "recurrence": "none",
+            "amount": "",
+            "installments": 1,
+            "items": [],
+            "id": "29523311-794a-470e-aeab-daeb2eda40b0",
+            "status": "active",
+            "createdAt": "2026-12-07T07:38:40.199Z",
+            "earned": 0
+          }
+        },
+        {
+          "at": "2026-12-07T07:39:03.851Z",
+          "data": {
+            "title": "5esssddddd",
+            "category": "General",
+            "priority": "high",
+            "deadline": "2026-12-07T18:21",
+            "recurrence": "none",
+            "amount": "",
+            "installments": 1,
+            "items": [],
+            "id": "29523311-794a-470e-aeab-daeb2eda40b0",
+            "status": "active",
+            "createdAt": "2026-12-07T07:38:40.199Z",
+            "earned": 0
+          }
+        }
+      ],
+      "completedAt": "2026-12-07T07:39:03.852Z"
+    },
+    {
+      "title": "eeee",
+      "category": "Attendance",
+      "priority": "high",
+      "deadline": "2026-12-07T19:03",
+      "recurrence": "none",
+      "amount": "",
+      "installments": 1,
+      "items": [],
+      "id": "ba14c3fa-bc7c-44d2-a89e-3fb066911107",
+      "status": "completed",
+      "createdAt": "2026-12-07T07:39:50.579Z",
+      "earned": 1,
+      "versions": [
+        {
+          "at": "2026-12-07T07:39:59.906Z",
+          "data": {
+            "title": "eeee",
+            "category": "Attendance",
+            "priority": "high",
+            "deadline": "2026-12-07T19:03",
+            "recurrence": "none",
+            "amount": "",
+            "installments": 1,
+            "items": [],
+            "id": "ba14c3fa-bc7c-44d2-a89e-3fb066911107",
+            "status": "active",
+            "createdAt": "2026-12-07T07:39:50.579Z",
+            "earned": 0
+          }
+        }
+      ],
+      "completedAt": "2026-12-07T07:39:59.906Z"
+    },
+    {
+      "title": "rerererer",
+      "category": "Grocery",
+      "priority": "high",
+      "deadline": "2026-12-11T18:41",
+      "recurrence": "monthly",
+      "amount": "",
+      "installments": 1,
+      "items": [
+        {
+          "text": "chicken",
+          "done": true
+        },
+        {
+          "text": "ham",
+          "done": true
+        },
+        {
+          "text": "tinapay",
+          "done": true
+        }
+      ],
+      "id": "d539f4ff-8d45-4cc3-b5f6-0f9af12e4afe",
+      "status": "completed",
+      "createdAt": "2026-12-07T07:41:29.788Z",
+      "earned": 1,
+      "versions": [
+        {
+          "at": "2026-12-07T07:41:55.823Z",
+          "data": {
+            "title": "rerererer",
+            "category": "Grocery",
+            "priority": "high",
+            "deadline": "2026-12-11T18:41",
+            "recurrence": "monthly",
+            "amount": "",
+            "installments": 1,
+            "items": [
+              {
+                "text": "chicken",
+                "done": false
+              },
+              {
+                "text": "ham",
+                "done": false
+              },
+              {
+                "text": "tinapay",
+                "done": false
+              }
+            ],
+            "id": "d539f4ff-8d45-4cc3-b5f6-0f9af12e4afe",
+            "status": "active",
+            "createdAt": "2026-12-07T07:41:29.788Z",
+            "earned": 0
+          }
+        },
+        {
+          "at": "2026-12-07T07:41:56.759Z",
+          "data": {
+            "title": "rerererer",
+            "category": "Grocery",
+            "priority": "high",
+            "deadline": "2026-12-11T18:41",
+            "recurrence": "monthly",
+            "amount": "",
+            "installments": 1,
+            "items": [
+              {
+                "text": "chicken",
+                "done": true
+              },
+              {
+                "text": "ham",
+                "done": false
+              },
+              {
+                "text": "tinapay",
+                "done": false
+              }
+            ],
+            "id": "d539f4ff-8d45-4cc3-b5f6-0f9af12e4afe",
+            "status": "active",
+            "createdAt": "2026-12-07T07:41:29.788Z",
+            "earned": 0
+          }
+        },
+        {
+          "at": "2026-12-07T07:41:57.712Z",
+          "data": {
+            "title": "rerererer",
+            "category": "Grocery",
+            "priority": "high",
+            "deadline": "2026-12-11T18:41",
+            "recurrence": "monthly",
+            "amount": "",
+            "installments": 1,
+            "items": [
+              {
+                "text": "chicken",
+                "done": true
+              },
+              {
+                "text": "ham",
+                "done": true
+              },
+              {
+                "text": "tinapay",
+                "done": false
+              }
+            ],
+            "id": "d539f4ff-8d45-4cc3-b5f6-0f9af12e4afe",
+            "status": "active",
+            "createdAt": "2026-12-07T07:41:29.788Z",
+            "earned": 0
+          }
+        },
+        {
+          "at": "2026-12-07T07:42:01.035Z",
+          "data": {
+            "title": "rerererer",
+            "category": "Grocery",
+            "priority": "high",
+            "deadline": "2026-12-11T18:41",
+            "recurrence": "monthly",
+            "amount": "",
+            "installments": 1,
+            "items": [
+              {
+                "text": "chicken",
+                "done": true
+              },
+              {
+                "text": "ham",
+                "done": true
+              },
+              {
+                "text": "tinapay",
+                "done": true
+              }
+            ],
+            "id": "d539f4ff-8d45-4cc3-b5f6-0f9af12e4afe",
+            "status": "active",
+            "createdAt": "2026-12-07T07:41:29.788Z",
+            "earned": 0
+          }
+        }
+      ],
+      "completedAt": "2026-12-07T07:42:01.035Z"
+    },
+    {
+      "title": "Plan.md - via copilot",
+      "category": "General",
+      "priority": "medium",
+      "deadline": "2026-12-08T18:00",
+      "recurrence": "none",
+      "amount": "",
+      "installments": 1,
+      "items": [],
+      "id": "d5840611-0dde-44b3-b774-2ae29a8cc070",
+      "status": "aborted",
+      "createdAt": "2026-12-08T01:45:06.605Z",
+      "earned": 0,
+      "versions": [
+        {
+          "at": "2026-12-08T02:14:25.592Z",
+          "data": {
+            "title": "Plan.md - via copilot",
+            "category": "General",
+            "priority": "medium",
+            "deadline": "2026-12-08T18:00",
+            "recurrence": "none",
+            "amount": "",
+            "installments": 1,
+            "items": [],
+            "id": "d5840611-0dde-44b3-b774-2ae29a8cc070",
+            "status": "active",
+            "createdAt": "2026-12-08T01:45:06.605Z",
+            "earned": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skills.md",
+      "category": "General",
+      "priority": "medium",
+      "deadline": "2026-12-08T18:45",
+      "recurrence": "none",
+      "amount": "",
+      "installments": 1,
+      "items": [],
+      "id": "87230073-1a37-481e-ac60-ed102123520e",
+      "status": "active",
+      "createdAt": "2026-12-08T01:45:26.803Z",
+      "earned": 0,
+      "versions": []
+    },
+    {
+      "title": "Task Flow Tool - via claude",
+      "category": "General",
+      "priority": "medium",
+      "deadline": "",
+      "recurrence": "none",
+      "amount": "",
+      "installments": 1,
+      "items": [],
+      "id": "5cdfe079-5f23-43a6-9be4-1c6c97e84992",
+      "status": "active",
+      "createdAt": "2026-12-08T01:45:38.891Z",
+      "earned": 0,
+      "versions": []
+    }
+  ],
+  "audit": [
+    {
+      "at": "2026-12-08T02:14:25.592Z",
+      "action": "Aborted",
+      "task": "Plan.md - via copilot"
+    },
+    {
+      "at": "2026-12-08T01:45:38.891Z",
+      "action": "Created",
+      "task": "Task Flow Tool - via claude"
+    },
+    {
+      "at": "2026-12-08T01:45:26.803Z",
+      "action": "Created",
+      "task": "Skills.md"
+    },
+    {
+      "at": "2026-12-08T01:45:14.444Z",
+      "action": "Deleted",
+      "task": "rerererer"
+    },
+    {
+      "at": "2026-12-08T01:45:06.605Z",
+      "action": "Created",
+      "task": "Plan.md - via copilot"
+    },
+    {
+      "at": "2026-12-07T07:42:01.035Z",
+      "action": "Completed (+1 points)",
+      "task": "rerererer"
+    },
+    {
+      "at": "2026-12-07T07:41:57.712Z",
+      "action": "Edited",
+      "task": "rerererer"
+    },
+    {
+      "at": "2026-12-07T07:41:56.759Z",
+      "action": "Edited",
+      "task": "rerererer"
+    },
+    {
+      "at": "2026-12-07T07:41:55.823Z",
+      "action": "Edited",
+      "task": "rerererer"
+    },
+    {
+      "at": "2026-12-07T07:41:29.788Z",
+      "action": "Created",
+      "task": "rerererer"
+    },
+    {
+      "at": "2026-12-07T07:39:59.906Z",
+      "action": "Completed (+1 points)",
+      "task": "eeee"
+    },
+    {
+      "at": "2026-12-07T07:39:50.579Z",
+      "action": "Created",
+      "task": "eeee"
+    },
+    {
+      "at": "2026-12-07T07:39:03.852Z",
+      "action": "Completed (+0.5 points)",
+      "task": "5esssddddd"
+    },
+    {
+      "at": "2026-12-07T07:38:53.252Z",
+      "action": "Edited",
+      "task": "5esssddddd"
+    },
+    {
+      "at": "2026-12-07T07:38:40.199Z",
+      "action": "Created",
+      "task": "5esss"
+    }
+  ],
+  "points": 2.5
+}
