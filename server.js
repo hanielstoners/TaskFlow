@@ -16,23 +16,26 @@ if (process.env.APP_PASSWORD) {
   })
 }
 
-// Storage layer. Online: Upstash Redis (private, REST). Local: database.json file.
-const RURL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
-const RTOK = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
-const redis = async (cmd) => {
-  const r = await fetch(RURL, { method: 'POST', headers: { Authorization: `Bearer ${RTOK}` }, body: JSON.stringify(cmd) })
-  const j = await r.json()
-  if (j.error) throw new Error(j.error)
-  return j.result
+// Storage layer. With SUPABASE_URL + SUPABASE_SECRET_KEY: Supabase Postgres (table taskflow_data, one JSON row).
+// Without them: local database.json file. Server-side only; the secret key never reaches the browser.
+const SB_URL = process.env.SUPABASE_URL ? process.env.SUPABASE_URL.replace(/\/$/, '') : ''
+const SB_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+const useSb = !!(SB_URL && SB_KEY)
+const sb = async (path, opts = {}) => {
+  const headers = { apikey: SB_KEY, 'Content-Type': 'application/json', ...(SB_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SB_KEY}` } : {}), ...opts.headers }
+  const r = await fetch(`${SB_URL}/rest/v1/taskflow_data${path}`, { ...opts, headers })
+  if (!r.ok) throw new Error(`Supabase ${r.status}: ${await r.text()}`)
+  const text = await r.text() // saves reply with an empty body
+  return text ? JSON.parse(text) : null
 }
 const fromFile = () => (fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : empty())
 const load = async () => {
-  if (RURL) { const v = await redis(['GET', 'taskflow']); return v ? JSON.parse(v) : fromFile() } // first run online: start from database.json in git
+  if (useSb) { const rows = await sb('?id=eq.main&select=data'); return rows.length ? rows[0].data : fromFile() } // first run: start from database.json
   return fromFile()
 }
 const save = async (d) => {
-  if (process.env.VERCEL && !RURL) throw Object.assign(new Error('Online storage is not set up yet. Add Upstash Redis to the Vercel project, then redeploy.'), { friendly: true })
-  if (RURL) return redis(['SET', 'taskflow', JSON.stringify(d)])
+  if (useSb) return sb('?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id: 'main', data: d, updated_at: new Date().toISOString() }) })
+  if (process.env.VERCEL) throw Object.assign(new Error('Online storage is not set up yet. Add SUPABASE_URL and SUPABASE_SECRET_KEY in the Vercel project settings, then redeploy.'), { friendly: true })
   fs.writeFileSync(FILE, JSON.stringify(d, null, 2))
 }
 
